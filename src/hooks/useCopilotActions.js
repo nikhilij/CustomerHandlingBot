@@ -1,5 +1,5 @@
 import { useCopilotAction } from "@copilotkit/react-core";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
 const WARRANTY_KEYWORDS = [
    "warranty",
@@ -74,7 +74,8 @@ const parseInvoiceSummaryMarkdown = (markdown) => {
 const normalizeAttachmentsForApi = (attachments = []) =>
    attachments.map(({ name, content, type }) => ({ filename: name, data: content, contentType: type }));
 
-export const useCopilotActions = ({ customerEmail, messagesToRender, addDebugLog, resolveCurrentAttachments }) => {
+export const useCopilotActions = ({ customerEmail, messages, addDebugLog, resolveCurrentAttachments }) => {
+   const messagesToRender = useMemo(() => messages || [], [messages]);
    const inferWarrantyFields = useCallback(
       (params = {}) => {
          const text = messagesToRender.map((m) => m.content).join("\n");
