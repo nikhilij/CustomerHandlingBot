@@ -24,12 +24,18 @@ export async function POST(request) {
       await ticket.save();
       console.log("✅ Ticket saved successfully! ID:", ticket._id);
 
-      return Response.json(ticket, { status: 201 });
+      return new Response(JSON.stringify(ticket), {
+         status: 201,
+         headers: { "Content-Type": "application/json" },
+      });
    } catch (error) {
       console.error("❌ Error creating ticket:", error);
       console.error("Error details:", error.message);
       console.error("Stack trace:", error.stack);
-      return Response.json({ error: "Failed to create ticket", details: error.message }, { status: 500 });
+      return new Response(JSON.stringify({ error: "Failed to create ticket", details: error.message }), {
+         status: 500,
+         headers: { "Content-Type": "application/json" },
+      });
    }
 }
 
@@ -39,9 +45,15 @@ export async function GET() {
 
       const tickets = await Ticket.find({}).sort({ createdAt: -1 });
 
-      return Response.json(tickets);
+      return new Response(JSON.stringify(tickets), {
+         status: 200,
+         headers: { "Content-Type": "application/json" },
+      });
    } catch (error) {
       console.error("Error fetching tickets:", error);
-      return Response.json({ error: "Failed to fetch tickets" }, { status: 500 });
+      return new Response(JSON.stringify({ error: "Failed to fetch tickets" }), {
+         status: 500,
+         headers: { "Content-Type": "application/json" },
+      });
    }
 }

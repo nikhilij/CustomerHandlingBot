@@ -55,17 +55,23 @@ export async function POST(request) {
       console.log("✅ Warranty claim created:", warrantyClaim._id);
       console.log("✅ Support ticket created:", ticket._id);
 
-      return Response.json(
-         {
+      return new Response(
+         JSON.stringify({
             warrantyClaim,
             ticket,
             message: "Warranty claim and support ticket created successfully",
-         },
-         { status: 201 }
+         }),
+         {
+            status: 201,
+            headers: { "Content-Type": "application/json" },
+         }
       );
    } catch (error) {
       console.error("❌ Error creating warranty claim:", error);
-      return Response.json({ error: "Failed to create warranty claim", details: error.message }, { status: 500 });
+      return new Response(JSON.stringify({ error: "Failed to create warranty claim", details: error.message }), {
+         status: 500,
+         headers: { "Content-Type": "application/json" },
+      });
    }
 }
 
@@ -83,9 +89,15 @@ export async function GET(request) {
 
       const warrantyClaims = await WarrantyClaim.find(query).populate("supportTicketId").sort({ createdAt: -1 });
 
-      return Response.json(warrantyClaims);
+      return new Response(JSON.stringify(warrantyClaims), {
+         status: 200,
+         headers: { "Content-Type": "application/json" },
+      });
    } catch (error) {
       console.error("❌ Error fetching warranty claims:", error);
-      return Response.json({ error: "Failed to fetch warranty claims" }, { status: 500 });
+      return new Response(JSON.stringify({ error: "Failed to fetch warranty claims" }), {
+         status: 500,
+         headers: { "Content-Type": "application/json" },
+      });
    }
 }
