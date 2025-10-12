@@ -1,5 +1,7 @@
 # Customer Support Chatbot with CopilotKit and Azure OpenAI
 
+[![Azure Static Web Apps CI/CD](https://github.com/nikhilij/CustomerHandlingBot/actions/workflows/azure-static-web-apps.yml/badge.svg)](https://github.com/nikhilij/CustomerHandlingBot/actions/workflows/azure-static-web-apps.yml)
+
 ## Project Overview
 
 This is a comprehensive customer support web application built with **Next.js** that provides an AI-powered chatbot for handling customer inquiries. The chatbot can create support tickets, collect feedback, handle file attachments, and provide intelligent responses using **CopilotKit** and **Azure OpenAI**.

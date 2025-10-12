@@ -1,19 +1,14 @@
 import OpenAI from "openai";
 import PDFParser from "pdf2json";
 
-const apiKey = process.env.AZURE_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
-const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
-const deployment = process.env.AZURE_OPENAI_DEPLOYMENT_NAME;
+const apiKey = process.env.OPENAI_API_KEY;
 
-if (!apiKey || !endpoint || !deployment) {
-   throw new Error("Missing Azure OpenAI environment variables for /api/chat");
+if (!apiKey) {
+   throw new Error("Missing OpenAI API key for /api/chat");
 }
 
 const openai = new OpenAI({
    apiKey: apiKey,
-   baseURL: `${endpoint}/openai/deployments/${deployment}`,
-   defaultQuery: { "api-version": process.env.AZURE_OPENAI_API_VERSION || "2024-08-01-preview" },
-   defaultHeaders: { "api-key": apiKey },
 });
 
 export async function POST(req) {
