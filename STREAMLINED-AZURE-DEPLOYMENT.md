@@ -98,15 +98,48 @@ The workflow file `.github/workflows/azure-static-web-apps.yml` has been configu
 
 1. **Error: Cannot find module 'next'**
    - Make sure the workflow is installing dependencies correctly with `npm ci`
+2. **Error: swcMinify option is not valid in Next.js 15.5.4**
+   - Remove the `swcMinify` option from `next.config.mjs` as it's no longer supported
+3. **Error: Missing OpenAI API key**
+   - Ensure both `AZURE_OPENAI_API_KEY` and `OPENAI_API_KEY` environment variables are set
+   - Verify the chat/route.js handles both Azure OpenAI and standard OpenAI configurations
+4. **Error: Build failing with environment variable errors**
+   - Check that all environment variables are correctly set in GitHub secrets
+   - Verify that Azure Static Web App configuration contains all necessary environment variables
+5. **Next.js application not rendering correctly after deployment**
+   - Ensure `output: "standalone"` is set in next.config.mjs
+   - Make sure that `app_artifact_location` is set to `.next` in the workflow file
 
-2. **API Routes Not Working**
+## Deployment Troubleshooting Checklist
+
+1. **Next.js Configuration**
+   - Ensure `output: "standalone"` is set in next.config.mjs
+   - Remove any incompatible options (like swcMinify) for Next.js 15.5.4
+2. **Environment Variables**
+   - Set all required variables in both GitHub secrets and Azure config
+   - Double-check for typos or missing variables
+3. **API Routes**
+   - Verify your chat API route correctly initializes OpenAI client
+   - Ensure API routes can access environment variables
+4. **GitHub Workflow**
+   - Check that the workflow file has correct build commands
+   - Ensure environment variables are passed correctly to the build process
+
+5. **MongoDB Connection**
+   - Verify your MongoDB URI is correctly formatted
+   - Ensure your MongoDB cluster allows connections from Azure
+6. **Local Testing Before Deployment**
+   - Test locally with production build: `npm run build && npm start`
+   - Verify all APIs work correctly
+
+7. **API Routes Not Working**
    - Verify API location is set to `src/app/api` in your Static Web App configuration
 
-3. **MongoDB Connection Errors**
+8. **MongoDB Connection Errors**
    - Check if your MongoDB cluster allows connections from Azure
    - Verify the connection string format is correct
 
-4. **Build Errors with Turbopack**
+9. **Build Errors with Turbopack**
    - If you encounter issues with turbopack in the build script, modify package.json to use `"build": "next build"` without the turbopack flag
 
 ## Monitoring and Logs

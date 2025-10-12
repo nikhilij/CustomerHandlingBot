@@ -1,15 +1,36 @@
 import OpenAI from "openai";
 import PDFParser from "pdf2json";
 
-const apiKey = process.env.OPENAI_API_KEY;
+// Check for Azure OpenAI configuration first
+const azureOpenAIKey = process.env.AZURE_OPENAI_API_KEY;
+const azureOpenAIEndpoint = process.env.AZURE_OPENAI_ENDPOINT;
+const azureOpenAIDeploymentName = process.env.AZURE_OPENAI_DEPLOYMENT_NAME;
+const azureOpenAIApiVersion = process.env.AZURE_OPENAI_API_VERSION || "2024-12-01-preview";
 
-if (!apiKey) {
-   throw new Error("Missing OpenAI API key for /api/chat");
+// Fallback to standard OpenAI if Azure not configured
+const openaiApiKey = process.env.OPENAI_API_KEY;
+
+// Initialize OpenAI client
+let openai;
+
+if (azureOpenAIKey && azureOpenAIEndpoint && azureOpenAIDeploymentName) {
+   // Use Azure OpenAI
+   openai = new OpenAI({
+      apiKey: azureOpenAIKey,
+      baseURL: `${azureOpenAIEndpoint}/openai/deployments/${azureOpenAIDeploymentName}`,
+      defaultQuery: { "api-version": azureOpenAIApiVersion },
+      defaultHeaders: { "api-key": azureOpenAIKey },
+   });
+} else if (openaiApiKey) {
+   // Use standard OpenAI
+   openai = new OpenAI({
+      apiKey: openaiApiKey,
+   });
+} else {
+   throw new Error(
+      "Missing OpenAI configuration. Please provide either Azure OpenAI details or OpenAI API key for /api/chat"
+   );
 }
-
-const openai = new OpenAI({
-   apiKey: apiKey,
-});
 
 export async function POST(req) {
    try {
@@ -128,8 +149,10 @@ Provide a clear, structured analysis and offer relevant assistance based on the 
          }
       }
 
+      // If using Azure OpenAI, the model name is handled through the deployment
+      // If using standard OpenAI, specify a model explicitly
       const resp = await openai.chat.completions.create({
-         model: deployment,
+         model: azureOpenAIKey ? azureOpenAIDeploymentName : "gpt-4-turbo",
          messages,
          max_tokens: 800,
          temperature: 0.2,

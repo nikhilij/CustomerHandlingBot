@@ -38,14 +38,19 @@ jobs:
               api_location: "src/app/api" # Api source code path - optional
               output_location: ".next" # Build output path
               app_build_command: "npm run build"
+              app_artifact_location: ".next"
+              skip_api_build: false
+              is_static_export: false
            env:
+              NODE_ENV: production
+              CI: true
               MONGODB_URI: ${{ secrets.MONGODB_URI }}
               AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
               AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
               AZURE_OPENAI_DEPLOYMENT_NAME: ${{ secrets.AZURE_OPENAI_DEPLOYMENT_NAME }}
               AZURE_OPENAI_API_VERSION: ${{ secrets.AZURE_OPENAI_API_VERSION }}
               NEXT_PUBLIC_COPILOT_API_KEY: ${{ secrets.NEXT_PUBLIC_COPILOT_API_KEY }}
-              NEXT_PUBLIC_COPILOT_RUNTIME_URL: "https://polite-meadow-09c7d630f.1.azurestaticapps.net/api/copilotkit"
+              NEXT_PUBLIC_COPILOT_RUNTIME_URL: https://polite-meadow-09c7d630f.1.azurestaticapps.net/api/copilotkit
               OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
 
    close_pull_request_job:
