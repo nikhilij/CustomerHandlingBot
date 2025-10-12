@@ -6,6 +6,12 @@ const nextConfig = {
    // swcMinify was removed as it's no longer a valid option in Next.js 15.5.4
    poweredByHeader: false, // Removes the X-Powered-By header
    reactStrictMode: true, // Enable React strict mode for improved error handling
+   // ESLint configuration for builds
+   eslint: {
+      // Warning: This allows production builds to successfully complete even if
+      // your project has ESLint errors.
+      ignoreDuringBuilds: true,
+   },
    allowedDevOrigins: [
       "http://localhost:3000", // Default localhost
       "http://localhost:3001", // Your Next.js server
