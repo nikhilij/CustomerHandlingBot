@@ -39,9 +39,7 @@ jobs:
               api_location: "" # Empty for Next.js API Routes
               output_location: ".next" # Build output path
               app_build_command: "npm run build"
-              app_artifact_location: ".next"
-              skip_api_build: false
-              is_static_export: false
+              skip_api_build: true
            env:
               NODE_ENV: production
               CI: true
