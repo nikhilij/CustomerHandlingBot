@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-   // Azure Static Web Apps specific configuration
    poweredByHeader: false, // Removes the X-Powered-By header
    reactStrictMode: true, // Enable React strict mode for improved error handling
    // ESLint configuration for builds
