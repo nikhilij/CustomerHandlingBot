@@ -149,10 +149,8 @@ Provide a clear, structured analysis and offer relevant assistance based on the 
          }
       }
 
-      // If using Azure OpenAI, the model name is handled through the deployment
-      // If using standard OpenAI, specify a model explicitly
       const resp = await openai.chat.completions.create({
-         model: azureOpenAIKey ? azureOpenAIDeploymentName : "gpt-4-turbo",
+         model: deployment,
          messages,
          max_tokens: 800,
          temperature: 0.2,
